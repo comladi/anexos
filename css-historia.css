@@ -1,29 +1,3 @@
-@media only screen and (max-width: 300px) {
-    ul, ol {
-        padding-left: 12px; /* Ligeramente mayor para dar un poco más de aire */
-    }
-
-    ul li, ol li {
-        font-size: 0.95em; /* Tamaño base en pantallas pequeñas */
-        padding-left: 8px; /* Incrementé para mejor separación visual */
-        margin-bottom: 8px; /* Ajusté para consistencia */
-        line-height: 1.5; /* Aumenté ligeramente para más claridad */
-    }
-
-    /* Reducción para listas numeradas anidadas en pantallas pequeñas */
-    ol ol li, .lista-hitos-interna li {
-        font-size: 0.9em; /* Nivel 2 */
-    }
-
-    ol ol ol li, ol ol .lista-hitos-interna li {
-        font-size: 0.85em; /* Nivel 3 o más profundo */
-    }
-
-    .lista-viñetas-secundaria, .lista-hitos-interna, .lista-viñetas-terciaria {
-        padding-left: 10px; /* Incrementé para diferenciar niveles más profundos */
-    }
-}
-
 body {
     background-color: #f4f1e3;
     font-family: 'Times New Roman', Times, serif;
@@ -34,7 +8,6 @@ body {
     text-align: center;
     margin-top: 20px;
     font-size: 2.5em;
-    text-shadow: 1px 1px 2px #000000;
 }
 
 .subtitulo {
@@ -45,14 +18,13 @@ body {
 }
 
 .contenedor {
-    max-width: 1200px;
+    max-width: 860px;
     margin: 0 auto;
-    padding: 0 15px;
+    padding: 30px;
     background-color: #fafafa;
     border: 5px double #e0d8c3;
     border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 30px;
     transition: box-shadow 0.3s ease, border 0.3s ease;
 }
 
@@ -88,16 +60,13 @@ body {
 }
 
 .contenido:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     border-color: #b0a280;
-    transform: translateY(-3px);
 }
 
 .contenido h2 {
     color: #704214;
     font-size: 1.8em;
     margin-bottom: 15px;
-    text-shadow: 1px 1px 2px #000000;
 }
 
 .contenido p {
@@ -141,7 +110,6 @@ body {
     color: #704214;
     font-size: 1.5em;
     margin-bottom: 10px;
-    text-shadow: 1px 1px 2px #000000;
 }
 
 a {
@@ -187,71 +155,6 @@ footer {
     background-color: #704214;
 }
 
-/* Estilo de listas */
-.lista-numerada {
-    list-style-type: decimal;
-    margin-left: 3px;
-    margin-bottom: 20px;
-    line-height: 1.6;
-    font-size: 1.2em; /* Tamaño base */
-    color: #5f370e;
-}
-
-/* Listas numeradas anidadas (nivel 2) */
-ol .lista-numerada, ol .lista-hitos-interna {
-    font-size: 1.1em; /* Reducido un poco */
-}
-
-/* Listas numeradas anidadas (nivel 3 o más profundo) */
-ol ol .lista-numerada, ol ol .lista-hitos-interna {
-    font-size: 1.0em; /* Más pequeño */
-}
-
-.lista-viñetas {
-    list-style-type: circle;
-    margin-left: 5px;
-    margin-bottom: 15px;
-    line-height: 1.5;
-    font-size: 1em;
-    color: #704214;
-}
-
-.lista-viñetas-secundaria {
-    list-style-type: disc;
-    margin-left: 7px;
-    margin-bottom: 15px;
-    line-height: 1.4;
-    font-size: 1.0em;
-    color: #704214;
-}
-
-.lista-viñetas-terciaria {
-    list-style-type: square;
-    margin-left: 0px;
-    margin-bottom: 15px;
-    line-height: 1.3;
-    font-size: 0.9em;
-    color: #704214;
-}
-
-.lista-hitos {
-    list-style-type: circle;
-    margin-left: 10px;
-    margin-bottom: 15px;
-    line-height: 1.5;
-    font-size: 1.1em;
-    color: #704214;
-}
-
-.lista-hitos-interna {
-    list-style-type: decimal;
-    margin-left: 20px;
-    margin-bottom: 15px;
-    line-height: 1.4;
-    font-size: 1em; /* Tamaño base, se reducirá si está anidada */
-    color: #704214;
-}
-
 .dl {
     margin-bottom: 20px;
     font-size: 1.15em;
@@ -274,7 +177,6 @@ dd {
     line-height: 1.6;
 }
 
-/* Botones de navegación */
 nav ul.lista-menu {
     text-align: center;
     margin-top: 20px;
@@ -290,14 +192,12 @@ nav .boton-historia.nav-derecha {
     margin-right: 20px;
 }
 
-/* Clearfix para flotantes */
 .contenedor::after, footer::after {
     content: "";
     display: table;
     clear: both;
 }
 
-/* Imagen */
 .contenedor-imagen {
     display: flex;
     flex-direction: column;
@@ -327,4 +227,45 @@ img {
     margin: 0;
     padding: 0;
 }
-/* Fin Imagen */
+
+.lista-numerada, .lista-viñetas, .lista-viñetas-secundaria, .lista-viñetas-terciaria, .lista-hitos, .lista-hitos-interna {
+    color: #5f370e;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.lista-numerada { list-style-type: decimal; }
+.lista-viñetas, .lista-hitos { list-style-type: circle; }
+.lista-viñetas-secundaria { list-style-type: disc; }
+.lista-viñetas-terciaria { list-style-type: square; }
+.lista-hitos-interna { list-style-type: decimal; }
+
+ul:not(.lista-menu), ol:not(.lista-menu) {
+    margin: 0 0 1em;
+    padding-left: 1.6em;
+    list-style-position: outside;
+}
+
+li ul:not(.lista-menu), li ol:not(.lista-menu),
+ul > ul, ul > ol, ol > ul, ol > ol {
+    margin-top: 0.4em;
+    margin-bottom: 0.4em;
+    font-size: 0.95em;
+}
+
+ul:not(.lista-menu) > li, ol:not(.lista-menu) > li {
+    padding-left: 0.35em;
+    margin-bottom: 0.4em;
+}
+
+@media only screen and (max-width: 600px) {
+    .contenedor { padding: 16px; }
+    .contenido, .contenido-modulos { padding: 14px; }
+    ul:not(.lista-menu), ol:not(.lista-menu) { padding-left: 1.3em; }
+    ul:not(.lista-menu) > li, ol:not(.lista-menu) > li { padding-left: 0.2em; }
+}
+
+@media only screen and (max-width: 300px) {
+    ul:not(.lista-menu), ol:not(.lista-menu) { padding-left: 1.1em; }
+    ul:not(.lista-menu) > li, ol:not(.lista-menu) > li { padding-left: 0.1em; }
+}
